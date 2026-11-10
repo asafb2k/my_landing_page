@@ -1,67 +1,61 @@
-import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
 
 const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Work', path: '/work' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Contact', id: 'contact' },
 ];
 
+/** Tracks which section crosses the middle of the viewport, to highlight its nav link. */
+function useActiveSection(ids: string[]): string | null {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    for (const id of ids) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, [ids]);
+
+  return active;
+}
+
+const sectionIds = navLinks.map((link) => link.id);
+
 const Header: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const active = useActiveSection(sectionIds);
 
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-md">
-      <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
-        <NavLink to="/" className="text-xl font-bold text-gray-800 dark:text-white">
-          Asaf Ishay Berreby
-        </NavLink>
-        <div className="hidden md:flex space-x-6 items-center">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur">
+      <nav aria-label="Main" className="shell flex h-14 items-center justify-between gap-4">
+        <a href="#top" className="font-mono text-sm font-medium text-fg transition-colors hover:text-accent">
+          <span className="sm:hidden">AB</span>
+          <span className="hidden sm:inline">Asaf Berreby</span>
+        </a>
+        <ul className="flex items-center gap-4 font-mono text-xs sm:gap-7 sm:text-[13px]">
           {navLinks.map((link) => (
-            <NavLink
-              key={link.name}
-              to={link.path}
-              className={({ isActive }) =>
-                `text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white ${
-                  isActive ? 'font-bold' : ''
-                }`
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </div>
-        <div className="md:hidden flex items-center">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none">
-            {isMenuOpen ? <FaTimes /> : <FaBars />}
-          </button>
-        </div>
-      </nav>
-      {isMenuOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.path}
-                onClick={() => setIsMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block px-3 py-2 rounded-md text-base font-medium ${
-                    isActive
-                      ? 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 hover:text-gray-900 dark:hover:text-white'
-                  }`
-                }
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                aria-current={active === link.id ? 'true' : undefined}
+                className={`transition-colors hover:text-fg ${active === link.id ? 'text-accent' : 'text-muted'}`}
               >
                 {link.name}
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 };

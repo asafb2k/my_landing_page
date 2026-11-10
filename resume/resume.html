@@ -1,0 +1,264 @@
+<!doctype html>
+<!-- Source of the CV. Run `npm run cv` to rebuild public/Asaf-Berreby-CV.pdf. Keep it to one page. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Asaf Berreby - Machine Learning Engineer</title>
+    <meta name="author" content="Asaf Berreby" />
+    <style>
+      @page {
+        size: A4;
+        margin: 15mm 16mm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.38;
+        color: #1a1a1a;
+      }
+
+      a {
+        color: #0b57a4;
+        text-decoration: none;
+      }
+
+      header {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 24pt;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        line-height: 1.1;
+      }
+
+      .title {
+        margin-top: 2pt;
+        font-size: 11.5pt;
+        color: #444;
+      }
+
+      .contact {
+        margin-top: 5pt;
+        font-size: 10pt;
+      }
+
+      .contact span + span::before {
+        content: '\00a0\00a0•\00a0\00a0';
+        color: #888;
+      }
+
+      .summary {
+        margin-top: 10pt;
+      }
+
+      h2 {
+        margin: 13pt 0 6pt;
+        padding-bottom: 2pt;
+        border-bottom: 0.75pt solid #1a1a1a;
+        font-size: 10.5pt;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .entry + .entry {
+        margin-top: 9pt;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12pt;
+      }
+
+      .row .what {
+        font-size: 11pt;
+      }
+
+      .row .when {
+        flex: none;
+        color: #444;
+      }
+
+      ul {
+        margin-top: 3pt;
+        padding-left: 13pt;
+      }
+
+      li {
+        padding-left: 2pt;
+      }
+
+      li + li {
+        margin-top: 1.5pt;
+      }
+
+      .plain {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .plain li {
+        padding-left: 0;
+      }
+
+      .skills {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        column-gap: 12pt;
+        row-gap: 2pt;
+      }
+
+      .skills dt {
+        font-weight: 700;
+      }
+
+      mark {
+        background: #ffff00;
+        color: inherit;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Asaf Berreby</h1>
+      <p class="title">Machine Learning Engineer · Computer Vision &amp; ML Infrastructure</p>
+      <p class="contact">
+        <span><a href="mailto:asafb2k@gmail.com">asafb2k@gmail.com</a></span>
+        <span>+972-52-5718008</span>
+        <span>Sderot, Israel</span>
+        <span><a href="https://asafishayberreby.com/">asafishayberreby.com</a></span>
+        <span><a href="https://www.linkedin.com/in/asaf-ishay-bereby-data-science/">LinkedIn</a></span>
+        <span><a href="https://github.com/asafb2k">GitHub</a></span>
+        <span><a href="https://www.kaggle.com/asafberreby">Kaggle</a></span>
+      </p>
+    </header>
+
+    <p class="summary">
+      Machine learning engineer who takes deep learning systems from data labeling and PyTorch training to real-time
+      production inference. Built multi-model computer vision pipelines for live sports data at LSports; now in the
+      data infrastructure group at Rakuten Viber.
+    </p>
+
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="row">
+        <p class="what"><strong>Machine Learning Engineer</strong>, Rakuten Viber</p>
+        <p class="when">Tel Aviv · 2026 – Present</p>
+      </div>
+      <ul>
+        <li>
+          Part of the data infrastructure group, supporting data scientists with reliable, scalable production ML
+          workflows.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <p class="what"><strong>Machine Learning Engineer</strong>, LSports</p>
+        <p class="when">Ashkelon · 2021 – 2026</p>
+      </div>
+      <ul>
+        <li>
+          Developed a real-time tennis data extractor on the computer vision team: <mark>10+ deep learning
+          models</mark> (YOLO, MMOCR, X3D) trained in <mark>PyTorch</mark> that turn match video into match and
+          player statistics.
+        </li>
+        <li>
+          Built a <mark>3D U-Net</mark> ball ground-hit detector end to end, from data labeling through training to
+          deployment.
+        </li>
+        <li>
+          Deployed the multi-model pipeline on <mark>NVIDIA Triton Inference Server</mark> with
+          <mark>TensorRT</mark>, orchestrating parallel and chained models for real-time inference.
+        </li>
+        <li>
+          Shipped microservices to <mark>Kubernetes</mark> on <mark>AWS</mark> and <mark>GCP</mark> using
+          <mark>Docker, Kafka, and Redis</mark>.
+        </li>
+        <li>
+          Built automation tools for training, annotation, and model testing; versioned code and model weights with <mark>Git LFS</mark>
+          and covered the code with <mark>Pytest</mark>.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <p class="what">
+        <strong>RapidTradeView</strong> ·
+        <a href="https://www.rapidtradeview.trade/">rapidtradeview.trade</a>
+      </p>
+      <ul>
+        <li>
+          Stock and ETF research app for web and Android combining market data, technical indicators, analyst
+          consensus, news and social sentiment, and daily ranked picks. Next.js, Rust, PostgreSQL, React Native.
+        </li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <p class="what">
+        <strong>Kaggle</strong> · <a href="https://www.kaggle.com/asafberreby">kaggle.com/asafberreby</a>
+      </p>
+      <ul>
+        <li>Ranked <mark>1st in class</mark> in 2 of 4 challenges.</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="row">
+        <p class="what"><mark>M.Sc. in Computer Science</mark>, The Open University of Israel</p>
+        <p class="when">2025 – Present</p>
+      </div>
+    </div>
+    <div class="entry" style="margin-top: 3pt">
+      <div class="row">
+        <p class="what">
+          <mark>B.Sc. in Software Engineering</mark>, <mark>Data Science</mark> track, SCE College of Engineering
+        </p>
+        <p class="when">2022</p>
+      </div>
+    </div>
+
+    <h2>Skills</h2>
+
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd><mark>Python (expert, object-oriented design)</mark>, C++, SQL</dd>
+      <dt>ML &amp; vision</dt>
+      <dd><mark>PyTorch</mark>, YOLO, 3D CNNs for video (X3D, 3D U-Net), MMOCR</dd>
+      <dt>Serving</dt>
+      <dd><mark>NVIDIA Triton Inference Server, TensorRT</mark>, <mark>Docker</mark>, Kubernetes, AWS, GCP</dd>
+      <dt>Engineering</dt>
+      <dd>Microservices, Kafka, Redis, <mark>Git and Git LFS</mark>, <mark>Pytest</mark></dd>
+    </dl>
+
+    <h2>Military Service</h2>
+
+    <ul class="plain">
+      <li>
+        <mark>Staff sergeant and combat soldier, Givati Brigade (full service). 300+ days of reserve duty since October
+        7, 2023.</mark>
+      </li>
+    </ul>
+  </body>
+</html>
