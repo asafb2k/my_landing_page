@@ -166,39 +166,11 @@ const Kaggle: React.FC = () => (
   </Frame>
 );
 
-/** Observed prices, then a dashed forecast. */
-const Crypto: React.FC = () => (
-  <Frame>
-    {[30, 60, 90].map((y) => (
-      <line key={y} x1="8" x2="312" y1={y} y2={y} stroke={FAINT} strokeWidth="1" />
-    ))}
-    <polyline
-      className="draw"
-      pathLength={1}
-      points="16,84 40,70 64,78 88,56 112,62 136,40 160,52 184,34 200,44"
-      stroke="#e8eaed"
-      strokeOpacity="0.7"
-      strokeWidth="1.75"
-      strokeLinejoin="round"
-    />
-    <line x1="200" x2="200" y1="10" y2="110" stroke={DIM} strokeWidth="1" strokeDasharray="3 4" />
-    <polyline
-      className="dash-flow"
-      points="200,44 224,30 248,36 272,20 304,14"
-      stroke={ACCENT}
-      strokeWidth="1.75"
-      strokeLinejoin="round"
-    />
-    <circle cx="304" cy="14" r="3.5" fill={ACCENT} />
-  </Frame>
-);
-
 const art: Record<ProjectArtKind, React.FC> = {
   trade: Trade,
   groundhit: GroundHit,
   triton: Triton,
   kaggle: Kaggle,
-  crypto: Crypto,
 };
 
 const ProjectArt: React.FC<{ kind: ProjectArtKind }> = ({ kind }) => {

@@ -6,19 +6,25 @@ import Section from './Section';
 
 const Projects: React.FC = () => (
   <Section id="projects" index="02" title="Projects">
-    <ul className="grid gap-5 sm:grid-cols-2">
+    <ul className="grid gap-5 md:grid-cols-3">
       {projects.map((project) => (
         <li
           key={project.title}
           data-reveal
-          className={`group relative overflow-hidden rounded-xl border border-line bg-surface hover:-translate-y-1 hover:border-accent/60 ${
-            project.featured ? 'sm:col-span-2 sm:grid sm:grid-cols-2 sm:items-center' : ''
+          className={`group relative overflow-hidden rounded-xl border border-line bg-surface transition-transform hover:-translate-y-1 hover:border-accent/60 focus-within:border-accent/60 ${
+            project.featured ? 'md:col-span-3 md:grid md:grid-cols-2 md:items-center' : 'flex flex-col'
           }`}
         >
-          <div className={`bg-ink/60 p-5 ${project.featured ? 'sm:h-full sm:border-r sm:border-line sm:p-8' : 'border-b border-line'}`}>
+          <div
+            className={`bg-ink/60 p-5 ${
+              project.featured
+                ? 'border-b border-line md:h-full md:border-b-0 md:border-r md:p-8'
+                : 'border-b border-line'
+            }`}
+          >
             <ProjectArt kind={project.art} />
           </div>
-          <div className="p-6">
+          <div className="flex flex-1 flex-col p-6">
             {project.featured && <p className="mb-2 font-mono text-xs text-accent">Featured</p>}
             <h3 className="flex items-center gap-1.5 text-xl font-semibold">
               {project.url ? (
@@ -41,7 +47,7 @@ const Projects: React.FC = () => (
               )}
             </h3>
             <p className="mt-2 leading-relaxed text-muted">{project.description}</p>
-            <p className="mt-4 font-mono text-xs text-muted/80">{project.tags.join(' · ')}</p>
+            <p className="mt-auto pt-4 font-mono text-xs text-muted">{project.tags.join(' · ')}</p>
           </div>
         </li>
       ))}

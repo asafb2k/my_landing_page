@@ -10,6 +10,8 @@ import Background from './components/Background';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+const vercelAnalyticsEnabled = import.meta.env.VITE_DISABLE_VERCEL_ANALYTICS !== 'true';
+
 function App() {
   // Sections render after the browser's own jump-to-hash, so repeat it once they exist.
   useEffect(() => {
@@ -27,7 +29,7 @@ function App() {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.01 },
     );
     document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
     return () => observer.disconnect();
@@ -35,7 +37,13 @@ function App() {
 
   return (
     <>
-      <Analytics />
+      {vercelAnalyticsEnabled && <Analytics />}
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-ink"
+      >
+        Skip to content
+      </a>
       <Header />
       <main id="top">
         <Hero />

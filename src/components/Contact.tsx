@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { FiCheck, FiCopy } from 'react-icons/fi';
+import React, { useEffect, useRef, useState } from 'react';
+import { FiCheck, FiCopy, FiDownload } from 'react-icons/fi';
+import { CV_DOWNLOAD_FILENAME, CV_PDF_PATH } from '../constants/cv';
 import { profile } from '../data/profile';
+import { trackCvDownload } from '../hooks/useTracking';
 import Section from './Section';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/xzzvqpyl';
@@ -10,12 +12,16 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 const Contact: React.FC = () => {
   const [status, setStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard access denied: the mailto link next to this button still works.
     }
@@ -63,9 +69,20 @@ const Contact: React.FC = () => {
             >
               {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
             </button>
-            <span role="status" className="font-mono text-xs text-accent">
+            <span role="status" aria-live="polite" className="font-mono text-xs text-accent">
               {copied ? 'Copied' : ''}
             </span>
+          </p>
+          <p className="mt-5">
+            <a
+              href={encodeURI(CV_PDF_PATH)}
+              download={CV_DOWNLOAD_FILENAME}
+              onClick={() => trackCvDownload('contact')}
+              className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
+            >
+              <FiDownload aria-hidden="true" size={14} />
+              Download CV (PDF)
+            </a>
           </p>
         </div>
 
@@ -85,7 +102,7 @@ const Contact: React.FC = () => {
             <textarea name="message" required rows={4} className="field" />
           </label>
           {/* Formspree honeypot: bots fill it in, people never see it. */}
-          <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
+          <input type="text" name="_gotcha" tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
 
           <div className="flex flex-wrap items-center gap-4">
             <button
@@ -95,7 +112,7 @@ const Contact: React.FC = () => {
             >
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
-            <p role="status" className="text-sm">
+            <p role="status" aria-live="polite" className="text-sm">
               {status === 'sent' && <span className="text-accent">Thanks, your message is on its way.</span>}
               {status === 'error' && (
                 <span className="text-red-400">That didn’t send. Please email me instead.</span>

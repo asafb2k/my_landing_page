@@ -1,6 +1,6 @@
 import React from 'react';
 import type { IconType } from 'react-icons';
-import { FiActivity, FiDatabase, FiLayers, FiShare2, FiTarget, FiType } from 'react-icons/fi';
+import { FiActivity, FiDatabase, FiLayers, FiShare2, FiTarget, FiType, FiVideo } from 'react-icons/fi';
 import {
   SiAmazonwebservices,
   SiApachekafka,
@@ -25,8 +25,9 @@ const icons: Record<string, IconType> = {
   PyTorch: SiPytorch,
   YOLO: FiTarget,
   '3D CNNs': FiLayers,
+  X3D: FiActivity,
+  '3D U-Net': FiVideo,
   MMOCR: FiType,
-  LSTM: FiActivity,
   'NVIDIA Triton': SiNvidia,
   TensorRT: SiNvidia,
   Docker: SiDocker,
@@ -36,7 +37,7 @@ const icons: Record<string, IconType> = {
   Microservices: FiShare2,
   Kafka: SiApachekafka,
   Redis: SiRedis,
-  'Git LFS': SiGitlfs,
+  'Git & Git LFS': SiGitlfs,
   Pytest: SiPytest,
 };
 

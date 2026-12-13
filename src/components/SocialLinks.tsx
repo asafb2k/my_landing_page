@@ -18,7 +18,7 @@ const SocialLinks: React.FC<{ size?: number }> = ({ size = 20 }) => (
           rel="noopener noreferrer"
           aria-label={name}
           title={name}
-          className="block text-muted transition-colors hover:text-accent"
+          className="-m-2 inline-flex p-2 text-muted transition-colors hover:text-accent"
         >
           <Icon size={size} aria-hidden="true" />
         </a>

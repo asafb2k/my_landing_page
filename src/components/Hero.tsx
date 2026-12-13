@@ -22,6 +22,8 @@ const Portrait: React.FC = () => (
         alt="Portrait of Asaf Berreby"
         width={448}
         height={448}
+        fetchPriority="high"
+        decoding="async"
         className="aspect-square w-full object-cover"
       />
       <span aria-hidden="true" className="detect-scan absolute inset-x-0 top-0 h-[30%]" />
@@ -46,7 +48,7 @@ const Hero: React.FC = () => (
     <div className="shell grid items-center gap-14 pb-16 pt-20 md:grid-cols-[1fr_auto] md:gap-16 md:py-28">
       <div className="rise order-last md:order-none">
         <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 font-mono text-xs text-muted">
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
@@ -58,9 +60,9 @@ const Hero: React.FC = () => (
           Berreby
         </h1>
         <p className="mt-5 font-mono text-sm text-accent">
-          {profile.role} · {profile.location}
+          {profile.role} · {profile.focus}
         </p>
-        <p className="mt-4 max-w-md text-xl leading-relaxed text-muted">{profile.intro}</p>
+        <p className="mt-4 max-w-lg text-xl leading-relaxed text-muted">{profile.intro}</p>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-5">
           <a
