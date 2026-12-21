@@ -4,21 +4,19 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        ink: '#0b0d10',
-        surface: '#12161b',
-        line: '#232a33',
-        fg: '#e8eaed',
-        muted: '#9ba4b0',
-        accent: '#c9f25c',
+        canvas: '#0B1120',
+        panel: '#131C2E',
+        'panel-hover': '#172238',
       },
       fontFamily: {
-        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'Consolas', 'monospace'],
+        sans: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};
