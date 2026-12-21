@@ -12,7 +12,7 @@ const corners = [
   'bottom-0 right-0 border-b-2 border-r-2',
 ];
 
-/** The portrait, framed like an object-detection result: bounding box, class label, confidence. */
+/** Clean architecturally framed portrait with corner brackets and mono status tag. */
 const Portrait: React.FC = () => (
   <figure className="relative mx-auto w-52 sm:w-64 md:mx-0 md:w-80">
     <div aria-hidden="true" className="hero-glow absolute -inset-24 -z-10" />
@@ -22,11 +22,12 @@ const Portrait: React.FC = () => (
         alt="Portrait of Asaf Berreby"
         width={448}
         height={448}
+        fetchPriority="high"
+        decoding="async"
         className="aspect-square w-full object-cover"
       />
-      <span aria-hidden="true" className="detect-scan absolute inset-x-0 top-0 h-[30%]" />
     </div>
-    <div aria-hidden="true" className="detect-box absolute -inset-3 border border-accent/50">
+    <div aria-hidden="true" className="detect-box absolute -inset-3 border border-accent/40">
       {corners.map((corner) => (
         <span key={corner} className={`absolute h-5 w-5 border-accent ${corner}`} />
       ))}
@@ -35,7 +36,7 @@ const Portrait: React.FC = () => (
       aria-hidden="true"
       className="detect-label absolute -left-3 -top-3 -translate-y-full bg-accent px-2 py-0.5 font-mono text-xs font-medium text-ink"
     >
-      {profile.detectionLabel}
+      {profile.portraitBadge}
     </figcaption>
   </figure>
 );
@@ -43,10 +44,10 @@ const Portrait: React.FC = () => (
 const Hero: React.FC = () => (
   <section className="relative isolate overflow-hidden">
     <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
-    <div className="shell grid items-center gap-14 pb-16 pt-20 md:grid-cols-[1fr_auto] md:gap-16 md:py-28">
+    <div className="shell grid items-center gap-12 pb-16 pt-16 md:grid-cols-[1fr_auto] md:gap-16 md:py-24">
       <div className="rise order-last md:order-none">
         <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 font-mono text-xs text-muted">
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
           </span>
@@ -58,11 +59,12 @@ const Hero: React.FC = () => (
           Berreby
         </h1>
         <p className="mt-5 font-mono text-sm text-accent">
-          {profile.role} · {profile.location}
+          {profile.role} · {profile.focus}
         </p>
-        <p className="mt-4 max-w-md text-xl leading-relaxed text-muted">{profile.intro}</p>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed text-fg/90 sm:text-xl">{profile.intro}</p>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{profile.bio}</p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-5">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5">
           <a
             href={encodeURI(CV_PDF_PATH)}
             download={CV_DOWNLOAD_FILENAME}
