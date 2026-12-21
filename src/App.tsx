@@ -3,8 +3,8 @@ import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
-import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Background from './components/Background';
 import Contact from './components/Contact';
@@ -48,8 +48,8 @@ function App() {
       <main id="top">
         <Hero />
         <Stats />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Background />
         <Contact />

@@ -4,7 +4,7 @@ import PipelineDiagram from './PipelineDiagram';
 import Section from './Section';
 
 const Experience: React.FC = () => (
-  <Section id="experience" index="01" title="Experience">
+  <Section id="experience" index="02" title="Experience">
     <ol className="relative ml-1.5 space-y-14 border-l border-line pl-7 sm:pl-10">
       {experience.map((job) => (
         <li key={job.company} data-reveal className="relative">

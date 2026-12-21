@@ -4,8 +4,8 @@ import { CV_PDF_PATH } from '../constants/cv';
 import { trackCvDownload } from '../hooks/useTracking';
 
 const navLinks = [
+  { name: 'AI Systems', id: 'projects' },
   { name: 'Experience', id: 'experience' },
-  { name: 'Projects', id: 'projects' },
   { name: 'Skills', id: 'skills' },
   { name: 'Contact', id: 'contact' },
 ];

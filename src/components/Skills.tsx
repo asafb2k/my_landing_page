@@ -1,6 +1,24 @@
 import React from 'react';
 import type { IconType } from 'react-icons';
-import { FiActivity, FiDatabase, FiLayers, FiShare2, FiTarget, FiType, FiVideo } from 'react-icons/fi';
+import {
+  FiActivity,
+  FiCheckCircle,
+  FiCpu,
+  FiDatabase,
+  FiGitBranch,
+  FiLayers,
+  FiLink2,
+  FiMic,
+  FiMonitor,
+  FiSearch,
+  FiShare2,
+  FiSliders,
+  FiTarget,
+  FiTerminal,
+  FiType,
+  FiVolume2,
+  FiZap,
+} from 'react-icons/fi';
 import {
   SiAmazonwebservices,
   SiApachekafka,
@@ -10,6 +28,7 @@ import {
   SiGooglecloud,
   SiKubernetes,
   SiNvidia,
+  SiPostgresql,
   SiPytest,
   SiPython,
   SiPytorch,
@@ -19,15 +38,23 @@ import { skills } from '../data/profile';
 import Section from './Section';
 
 const icons: Record<string, IconType> = {
+  LLMs: FiCpu,
+  'System-1 Models': FiZap,
+  'Multi-Agent Orchestration': FiGitBranch,
+  'MCP (OAuth 2.1)': FiLink2,
+  'Tool Calling': FiTerminal,
+  RAG: FiSearch,
+  Evals: FiCheckCircle,
+  LoRA: FiSliders,
   Python: SiPython,
   'C++': SiCplusplus,
   SQL: FiDatabase,
   PyTorch: SiPytorch,
   YOLO: FiTarget,
-  '3D CNNs': FiLayers,
-  X3D: FiActivity,
-  '3D U-Net': FiVideo,
+  '3D CNNs (X3D, 3D U-Net)': FiLayers,
   MMOCR: FiType,
+  Whisper: FiMic,
+  'Neural TTS': FiVolume2,
   'NVIDIA Triton': SiNvidia,
   TensorRT: SiNvidia,
   Docker: SiDocker,
@@ -37,16 +64,25 @@ const icons: Record<string, IconType> = {
   Microservices: FiShare2,
   Kafka: SiApachekafka,
   Redis: SiRedis,
+  PostgreSQL: SiPostgresql,
   'Git & Git LFS': SiGitlfs,
   Pytest: SiPytest,
+  'Browser & Desktop Automation': FiMonitor,
+  '3D CNNs': FiActivity,
 };
 
 const Skills: React.FC = () => (
   <Section id="skills" index="03" title="Skills">
     <div className="grid gap-5 sm:grid-cols-2">
       {skills.map((row) => (
-        <div key={row.group} data-reveal className="rounded-xl border border-line bg-surface p-6">
-          <h3 className="label">{row.group}</h3>
+        <div
+          key={row.group}
+          data-reveal
+          className={`rounded-xl border bg-surface p-6 ${
+            row.featured ? 'border-accent/40 sm:col-span-2' : 'border-line'
+          }`}
+        >
+          <h3 className={`label ${row.featured ? '!text-accent' : ''}`}>{row.group}</h3>
           <ul className="mt-5 flex flex-wrap gap-2.5">
             {row.items.map((item) => {
               const Icon = icons[item];

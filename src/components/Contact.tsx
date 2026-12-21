@@ -54,7 +54,9 @@ const Contact: React.FC = () => {
       >
         <div aria-hidden="true" className="hero-glow absolute -left-40 -top-40 h-96 w-96" />
         <div className="relative">
-          <p className="text-3xl font-semibold leading-tight tracking-tight">Have a role or a hard ML problem in mind?</p>
+          <p className="text-3xl font-semibold leading-tight tracking-tight">
+            Working on an interesting AI or ML systems problem?
+          </p>
           <p className="mt-3 leading-relaxed text-muted">Email me directly, or send a note with the form.</p>
           <p className="mt-6 flex flex-wrap items-center gap-3">
             <a href={`mailto:${profile.email}`} className="link text-lg">
