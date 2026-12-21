@@ -115,9 +115,9 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Balanced 2x2 Summary Grid */}
+      {/* Ordered 2x2 Summary Grid: 1. Experience · 2. Education · 3. RapidTradeView · 4. AI Systems & Other */}
       <section aria-label="Highlights" className="mt-10 grid gap-5 md:grid-cols-2">
-        {/* Card 1: Rakuten Viber + LSports */}
+        {/* Card 1 (Top-Left): Experience */}
         <article className="surface-card surface-card-interactive flex flex-col rounded-xl p-6">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div className="inline-flex items-center rounded-md border border-slate-700/60 bg-white/[0.04] px-2.5 py-1.5">
@@ -134,8 +134,8 @@ const Home: React.FC = () => {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
             Part of the data infrastructure group, supporting data scientists with reliable, scalable production ML
-            workflows. Previously built a 10+ model real-time sports computer vision pipeline (PyTorch, NVIDIA Triton,
-            TensorRT) at LSports.
+            workflows. Previously spent 5 years at LSports building a 10+ model real-time sports computer vision
+            pipeline (PyTorch, NVIDIA Triton, TensorRT).
           </p>
           <div className="mt-auto pt-4">
             <Link
@@ -148,7 +148,74 @@ const Home: React.FC = () => {
           </div>
         </article>
 
-        {/* Card 2: AI Systems & Multi-Agent Engineering */}
+        {/* Card 2 (Top-Right): Education */}
+        <article className="surface-card surface-card-interactive flex flex-col rounded-xl p-6">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="tech-chip">Open Univ. · SCE</span>
+            <span className="font-mono text-xs text-slate-400">2025 – Present</span>
+          </div>
+          <h2 className="text-lg font-semibold tracking-tight text-white">
+            M.Sc. in Computer Science &amp; Production ML
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            Pursuing M.Sc. in Computer Science at The Open University of Israel (B.Sc. Software Engineering, Data
+            Science track, SCE). Specializing in end-to-end engineering across PyTorch, NVIDIA Triton, TensorRT,
+            Kubernetes, AWS, GCP, Kafka &amp; Redis.
+          </p>
+          <div className="mt-auto pt-4">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
+            >
+              Education &amp; skills
+              <FiArrowRight aria-hidden="true" size={13} />
+            </Link>
+          </div>
+        </article>
+
+        {/* Card 3 (Bottom-Left): RapidTradeView Custom Featured Tile with Official Open-Chevron Logo */}
+        <a
+          href="https://www.rapidtradeview.trade/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex flex-col overflow-hidden rounded-xl border border-[#C9AE74]/30 bg-gradient-to-br from-[#0E1522] via-[#131C2E] to-[#172030] p-6 shadow-[inset_0_1px_0_0_rgba(201,174,116,0.14),0_10px_28px_-16px_rgba(2,6,23,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9AE74]/60"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <img
+                src={`${import.meta.env.BASE_URL}logos/rapidtradeview.svg`}
+                alt="RapidTradeView"
+                width={34}
+                height={34}
+                className="h-8 w-8 shrink-0 rounded-lg shadow-sm"
+              />
+              <span className="text-lg font-bold tracking-[-0.025em] text-[#EDF1F7] transition-colors group-hover:text-[#E2CBA0]">
+                RapidTradeView
+              </span>
+              <FiArrowUpRight
+                aria-hidden="true"
+                size={16}
+                className="text-[#C9AE74]/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E2CBA0]"
+              />
+            </div>
+            <span className="rounded-md border border-[#C9AE74]/30 bg-[#C9AE74]/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#DFC896]">
+              13-Tool MCP
+            </span>
+          </div>
+          <p className="mt-1 text-sm leading-relaxed text-slate-300">
+            Full-stack Web &amp; Android US stock/ETF platform (Next.js, Rust, PostgreSQL, React Native) with an AI
+            recommendation &amp; multi-signal ranking engine, live public S&amp;P 500 eval scoreboard, and 13-tool OAuth
+            2.1 MCP server.
+          </p>
+          <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+            <span className="font-mono text-xs text-[#DFC896] group-hover:text-[#EFE0BD]">
+              rapidtradeview.trade ↗
+            </span>
+            <span className="font-mono text-[11px] text-slate-400">Web · Android · MCP</span>
+          </div>
+        </a>
+
+        {/* Card 4 (Bottom-Right): AI Systems & Other Engineering */}
         <article className="surface-card surface-card-interactive flex flex-col rounded-xl p-6">
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="tech-chip">MCP · RTX 4090 · LoRA</span>
@@ -158,11 +225,11 @@ const Home: React.FC = () => {
             AI Systems &amp; Multi-Agent Engineering
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Designing autonomous multi-agent orchestration (MCP stdio/HTTP, shared memory, tool calling, approval
-            gates) alongside local RTX 4090 LoRA fine-tuning and System-1 model serving (elephant-1 1.1–2.2× speed-up,
-            bison-1 31B on-GPU).
+            Autonomous Multi-Agent Engineering Platform (4-agent MCP orchestration, shared memory, tool calling, local
+            RTX 4090 LoRA pipelines) alongside System-1 Decision-Model Serving (elephant-1 1.1–2.2× speed-up, bison-1
+            31B on-GPU).
           </p>
-          <div className="mt-auto pt-4">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
             <Link
               to="/projects"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
@@ -170,60 +237,15 @@ const Home: React.FC = () => {
               Explore AI systems
               <FiArrowRight aria-hidden="true" size={13} />
             </Link>
-          </div>
-        </article>
-
-        {/* Card 3: RapidTradeView */}
-        <a
-          href="https://www.rapidtradeview.trade/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="surface-card surface-card-interactive group flex flex-col rounded-xl p-6"
-        >
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="tech-chip">Next.js · Rust · Postgres · RN</span>
-            <span className="font-mono text-xs text-blue-400">13-Tool MCP</span>
-          </div>
-          <h2 className="flex items-center gap-1.5 text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-blue-400">
-            RapidTradeView
-            <FiArrowUpRight
-              aria-hidden="true"
-              size={16}
-              className="text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-400"
-            />
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Full-stack Web &amp; Android US stock/ETF intelligence platform featuring an AI recommendation &amp;
-            multi-signal ranking engine, live public S&amp;P 500 evaluation scoreboard, and a 13-tool OAuth 2.1 MCP
-            server.
-          </p>
-          <div className="mt-auto pt-4 font-mono text-xs text-blue-400 group-hover:text-blue-300">
-            rapidtradeview.trade ↗
-          </div>
-        </a>
-
-        {/* Card 4: M.Sc. & Production ML */}
-        <article className="surface-card surface-card-interactive flex flex-col rounded-xl p-6">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="tech-chip">Open Univ. · SCE</span>
-            <span className="font-mono text-xs text-slate-400">M.Sc. · B.Sc.</span>
-          </div>
-          <h2 className="text-lg font-semibold tracking-tight text-white">
-            M.Sc. in Computer Science &amp; Production ML
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Pursuing M.Sc. in Computer Science at The Open University of Israel (B.Sc. Software Engineering, Data
-            Science track); specializing in end-to-end engineering across PyTorch, NVIDIA Triton, TensorRT, Kubernetes,
-            AWS, GCP, Kafka &amp; Redis.
-          </p>
-          <div className="mt-auto pt-4">
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
+            <a
+              href="https://github.com/asafb2k/system_one_models_serving"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 transition-colors hover:text-blue-300"
             >
-              Background &amp; skills
-              <FiArrowRight aria-hidden="true" size={13} />
-            </Link>
+              system_one_models_serving
+              <FiArrowUpRight aria-hidden="true" size={13} />
+            </a>
           </div>
         </article>
       </section>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiArrowUpRight, FiCpu, FiGitBranch, FiTrendingUp } from 'react-icons/fi';
+import { FiArrowUpRight, FiCpu, FiGitBranch } from 'react-icons/fi';
 
 const Projects: React.FC = () => {
   return (
@@ -14,12 +14,16 @@ const Projects: React.FC = () => {
 
       <div className="space-y-5">
         {/* Featured Full-Width: RapidTradeView */}
-        <article className="surface-card surface-card-interactive rounded-xl p-6">
+        <article className="surface-card surface-card-interactive rounded-xl border-[#C9AE74]/30 p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-blue-500/25 bg-blue-500/10 text-blue-400">
-                <FiTrendingUp aria-hidden="true" size={20} />
-              </span>
+              <img
+                src={`${import.meta.env.BASE_URL}logos/rapidtradeview.svg`}
+                alt="RapidTradeView"
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-lg shadow-sm"
+              />
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h2 className="text-2xl font-bold tracking-tight text-white">RapidTradeView</h2>
