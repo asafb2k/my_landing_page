@@ -173,12 +173,12 @@ const Home: React.FC = () => {
           </div>
         </article>
 
-        {/* Card 3 (Bottom-Left): RapidTradeView Custom Featured Tile with Official Open-Chevron Logo */}
+        {/* Card 3 (Bottom-Left): RapidTradeView Custom Featured Tile with Official Emerald Open-Chevron Logo */}
         <a
           href="https://www.rapidtradeview.trade/"
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex flex-col overflow-hidden rounded-xl border border-[#C9AE74]/30 bg-gradient-to-br from-[#0E1522] via-[#131C2E] to-[#172030] p-6 shadow-[inset_0_1px_0_0_rgba(201,174,116,0.14),0_10px_28px_-16px_rgba(2,6,23,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C9AE74]/60"
+          className="group relative flex flex-col overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-[#0B121D] via-[#121D2D] to-[#13222E] p-6 shadow-[inset_0_1px_0_0_rgba(16,185,129,0.18),0_10px_28px_-16px_rgba(2,6,23,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -189,16 +189,16 @@ const Home: React.FC = () => {
                 height={34}
                 className="h-8 w-8 shrink-0 rounded-lg shadow-sm"
               />
-              <span className="text-lg font-bold tracking-[-0.025em] text-[#EDF1F7] transition-colors group-hover:text-[#E2CBA0]">
+              <span className="text-lg font-bold tracking-[-0.025em] text-[#EDF1F7] transition-colors group-hover:text-emerald-300">
                 RapidTradeView
               </span>
               <FiArrowUpRight
                 aria-hidden="true"
                 size={16}
-                className="text-[#C9AE74]/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E2CBA0]"
+                className="text-emerald-400/80 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-300"
               />
             </div>
-            <span className="rounded-md border border-[#C9AE74]/30 bg-[#C9AE74]/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#DFC896]">
+            <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">
               13-Tool MCP
             </span>
           </div>
@@ -208,7 +208,7 @@ const Home: React.FC = () => {
             2.1 MCP server.
           </p>
           <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-            <span className="font-mono text-xs text-[#DFC896] group-hover:text-[#EFE0BD]">
+            <span className="font-mono text-xs text-emerald-400 group-hover:text-emerald-300">
               rapidtradeview.trade ↗
             </span>
             <span className="font-mono text-[11px] text-slate-400">Web · Android · MCP</span>

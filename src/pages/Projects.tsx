@@ -14,7 +14,7 @@ const Projects: React.FC = () => {
 
       <div className="space-y-5">
         {/* Featured Full-Width: RapidTradeView */}
-        <article className="surface-card surface-card-interactive rounded-xl border-[#C9AE74]/30 p-6">
+        <article className="surface-card surface-card-interactive rounded-xl border-emerald-500/30 p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <img
@@ -27,7 +27,7 @@ const Projects: React.FC = () => {
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h2 className="text-2xl font-bold tracking-tight text-white">RapidTradeView</h2>
-                  <span className="rounded-full border border-blue-400/30 bg-blue-500/10 px-2.5 py-0.5 font-mono text-xs text-blue-300">
+                  <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs text-emerald-300">
                     Web, Android &amp; MCP · Production
                   </span>
                 </div>
@@ -40,7 +40,7 @@ const Projects: React.FC = () => {
               href="https://www.rapidtradeview.trade/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-300 transition-colors hover:bg-blue-500/20 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20 hover:text-white"
             >
               rapidtradeview.trade
               <FiArrowUpRight aria-hidden="true" size={15} />
