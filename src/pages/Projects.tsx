@@ -1,5 +1,6 @@
 import React from 'react';
 import { FiArrowUpRight, FiCpu, FiGitBranch } from 'react-icons/fi';
+import { trackOutboundClick } from '../hooks/useTracking';
 
 const Projects: React.FC = () => {
   return (
@@ -37,9 +38,12 @@ const Projects: React.FC = () => {
               </div>
             </div>
             <a
-              href="https://www.rapidtradeview.trade/"
+              href="https://www.rapidtradeview.trade/asaf"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
+              onClick={() =>
+                trackOutboundClick('rapidtradeview', 'https://www.rapidtradeview.trade/asaf', 'projects_card')
+              }
               className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20 hover:text-white"
             >
               rapidtradeview.trade
@@ -164,6 +168,9 @@ const Projects: React.FC = () => {
                 href="https://github.com/asafb2k/system_one_models_serving"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackOutboundClick('github', 'https://github.com/asafb2k/system_one_models_serving', 'projects_card')
+                }
                 className="inline-flex items-center gap-1 font-mono text-xs text-blue-400 transition-colors hover:text-blue-300"
               >
                 GitHub

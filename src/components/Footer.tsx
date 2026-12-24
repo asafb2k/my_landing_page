@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { trackOutboundClick } from '../hooks/useTracking';
 
 const Footer: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -23,6 +24,7 @@ const Footer: React.FC = () => {
             href="https://github.com/asafb2k"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOutboundClick('github', 'https://github.com/asafb2k', 'footer')}
             aria-label="GitHub"
             title="GitHub"
             className="text-slate-400 transition-colors hover:text-white"

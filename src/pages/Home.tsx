@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 import { FiArrowRight, FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { CV_DOWNLOAD_FILENAME, CV_PDF_PATH } from '../constants/cv';
-import { trackCvDownload } from '../hooks/useTracking';
+import { trackCvDownload, trackOutboundClick } from '../hooks/useTracking';
 
 const domains = [
   'Deep Learning',
@@ -84,6 +84,7 @@ const Home: React.FC = () => {
             href="https://github.com/asafb2k"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOutboundClick('github', 'https://github.com/asafb2k', 'home_hero')}
             aria-label="GitHub"
             title="GitHub"
             className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-800/60 hover:text-white"
@@ -175,9 +176,10 @@ const Home: React.FC = () => {
 
         {/* Card 3 (Bottom-Left): RapidTradeView Custom Featured Tile with Official Emerald Open-Chevron Logo */}
         <a
-          href="https://www.rapidtradeview.trade/"
+          href="https://www.rapidtradeview.trade/asaf"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener"
+          onClick={() => trackOutboundClick('rapidtradeview', 'https://www.rapidtradeview.trade/asaf', 'home_card')}
           className="group relative flex flex-col overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-[#0B121D] via-[#121D2D] to-[#13222E] p-6 shadow-[inset_0_1px_0_0_rgba(16,185,129,0.18),0_10px_28px_-16px_rgba(2,6,23,0.85)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
@@ -241,6 +243,9 @@ const Home: React.FC = () => {
               href="https://github.com/asafb2k/system_one_models_serving"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackOutboundClick('github', 'https://github.com/asafb2k/system_one_models_serving', 'home_card')
+              }
               className="inline-flex items-center gap-1 font-mono text-xs text-slate-400 transition-colors hover:text-blue-300"
             >
               system_one_models_serving

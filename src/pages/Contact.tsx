@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { FiCheck, FiCopy, FiDownload, FiMail } from 'react-icons/fi';
 import { CV_DOWNLOAD_FILENAME, CV_PDF_PATH } from '../constants/cv';
-import { trackCvDownload } from '../hooks/useTracking';
+import { trackCvDownload, trackOutboundClick } from '../hooks/useTracking';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/xzzvqpyl';
 
@@ -105,6 +105,7 @@ const Contact: React.FC = () => {
                 href="https://github.com/asafb2k"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackOutboundClick('github', 'https://github.com/asafb2k', 'contact')}
                 className="flex items-center justify-between rounded-lg border border-slate-700/60 bg-slate-900/70 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-blue-400/40 hover:text-white"
               >
                 <span className="inline-flex items-center gap-2.5">
